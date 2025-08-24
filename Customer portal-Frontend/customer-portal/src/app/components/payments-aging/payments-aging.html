@@ -1,0 +1,62 @@
+<div class="section-container">
+  <div class="section-header">
+    <h1>💳 Payments and Aging</h1>
+    <p>Track your payment history and aging reports</p>
+  </div>
+  
+  <mat-card class="section-card">
+    <mat-card-content>
+      <div class="placeholder-content">
+        <div class="placeholder-icon">💳</div>
+        <h2>Payments and Aging Dashboard</h2>
+        <ng-container *ngIf="loading">Loading payment and aging data...</ng-container>
+        <ng-container *ngIf="error">{{ error }}</ng-container>
+        <ng-container *ngIf="!loading && !error && payages.length">
+          <div class="payage-table-wrapper">
+            <table class="payage-table">
+              <thead>
+                <tr>
+                  <th>Billing Document</th>
+                  <th>Billing date</th>
+                  <th>SD Document Currency</th>
+                  <th>Net Value </th>
+                  <th>Age</th>
+                  <th>Date</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let item of payages">
+                  <td>{{ item.VBELN }}</td>
+                  <td>{{ item.FKDAT }}</td>
+                  <td>{{ item.WAERK }}</td>
+                  <td>{{ item.NETWR }}</td>                
+                  <td>{{ item.AGING }}</td>
+                  <td>{{ item.DATS }}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </ng-container>
+        <ng-container *ngIf="!loading && !error && !payages.length">
+          <p>No payment/aging data found.</p>
+        </ng-container>
+      </div>
+      
+      <div class="section-links">
+  <a mat-raised-button color="primary" routerLink="/financial/invoice-details" class="nav-btn">
+    📄 Go to Invoice Details
+  </a>
+  <a mat-raised-button color="accent" routerLink="/financial/credit-debit-memo" class="nav-btn">
+    📝 Go to Credit/Debit Memo
+  </a>
+  <a mat-raised-button color="warn" routerLink="/financial/overall-sales" class="nav-btn">
+    📊 Go to Overall Sales Data
+  </a>
+  <a mat-raised-button color="warn" routerLink="/dashboard" class="nav-btn">
+    🏠 Back to Dashboard
+  </a>
+</div>
+
+    </mat-card-content>
+  </mat-card>
+</div>

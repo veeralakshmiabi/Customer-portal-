@@ -1,0 +1,69 @@
+<div class="section-container">
+  <div class="section-header">
+    <h1>📝 Credit/Debit Memo</h1>
+    <p>Manage your credit and debit memos</p>
+  </div>
+  
+  <mat-card class="section-card">
+    <mat-card-content>
+      <div class="placeholder-content">
+        <div class="placeholder-icon">📝</div>
+        <h2>Credit/Debit Memo Dashboard</h2>
+        <ng-container *ngIf="loading">Loading credit/debit memo data...</ng-container>
+        <ng-container *ngIf="error">{{ error }}</ng-container>
+        <ng-container *ngIf="!loading && !error && creditDebits.length">
+          <div class="creditdebit-table-wrapper">
+            <table class="creditdebit-table">
+              <thead>
+                <tr>
+                  <th>Document No</th>
+                  <th>Type</th>
+                  <th>Date</th>
+                  <th>Customer</th>
+                  <th>Net Value</th>
+                  <th>Currency</th>
+                  <th>Item No</th>
+                  <th>Material No</th>
+                  <th>Description</th>
+                  <th>Quantity</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let item of creditDebits">
+                  <td>{{ item.VBELN }}</td>
+                  <td>{{ item.FKART }}</td>
+                  <td>{{ item.FKDAT }}</td>
+                  <td>{{ item.KUNAG }}</td>
+                  <td>{{ item.NETWR }}</td>
+                  <td>{{ item.WAERK }}</td>
+                  <td>{{ item.POSNR }}</td>
+                  <td>{{ item.MATNR }}</td>
+                  <td>{{ item.ARKTX }}</td>
+                  <td>{{ item.FKIMG }}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </ng-container>
+        <ng-container *ngIf="!loading && !error && !creditDebits.length">
+          <p>No credit/debit memo data found.</p>
+        </ng-container>
+      </div>
+      
+      <div class="section-links">
+        <a mat-raised-button color="primary" routerLink="../invoice" class="nav-btn">
+          📄 Go to Invoice Details
+        </a>
+        <a mat-raised-button color="accent" routerLink="../payments-aging" class="nav-btn">
+          💳 Go to Payments and Aging
+        </a>
+        <a mat-raised-button color="warn" routerLink="../overall-sales" class="nav-btn">
+          📊 Go to Overall Sales Data
+        </a>
+        <a mat-raised-button color="warn" routerLink="/dashboard" class="nav-btn">
+          🏠 Back to Dashboard
+        </a>
+      </div>
+    </mat-card-content>
+  </mat-card>
+</div>

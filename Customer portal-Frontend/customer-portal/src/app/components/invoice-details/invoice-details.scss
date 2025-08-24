@@ -1,0 +1,311 @@
+.section-container {
+  min-height: 100vh;
+ background: linear-gradient(135deg, #d7e1ec 0%, #f5f7fa 100%);
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 2rem;
+  color: white;
+}
+
+.section-header h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.section-header p {
+  font-size: 1.2rem;
+  opacity: 0.9;
+  margin: 0;
+}
+
+.section-card {
+  width: 100%;
+  max-width: 1200px;
+  background: var(--background-white);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+  border: 1px solid var(--border-light);
+}
+
+.placeholder-content {
+  text-align: center;
+  padding: 3rem 2rem;
+  margin-bottom: 2rem;
+}
+
+.placeholder-icon {
+  font-size: 4rem;
+  margin-bottom: 1.5rem;
+  display: block;
+}
+
+.placeholder-content h2 {
+  font-size: 2rem;
+  font-weight: 600;
+  color: #2c3e50;
+  margin-bottom: 1rem;
+}
+
+.placeholder-content p {
+  color: #6c757d;
+  font-size: 1.1rem;
+  line-height: 1.6;
+  margin-bottom: 0.5rem;
+}
+
+.section-links {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  padding-top: 1rem;
+  border-top: 1px solid #e9ecef;
+}
+
+.nav-btn {
+  border-radius: 25px;
+  padding: 0.8rem 1.5rem;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  text-decoration: none;
+}
+
+.nav-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* Table styling for better data alignment */
+.invoice-table-wrapper {
+  overflow-x: auto;
+  margin: 2rem 0;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.invoice-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--background-white);
+  font-size: 0.9rem;
+}
+
+.invoice-table thead {
+  background: linear-gradient(135deg, var(--primary-graphite) 0%, var(--accent-graphite) 100%);
+  color: white;
+}
+
+.invoice-table th {
+  padding: 1rem 0.8rem;
+  text-align: left;
+  font-weight: 600;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-bottom: 2px solid var(--border-light);
+}
+
+.invoice-table td {
+  padding: 1rem 0.8rem;
+  border-bottom: 1px solid var(--border-light);
+  color: var(--text-primary);
+  vertical-align: middle;
+}
+
+.invoice-table tbody tr {
+  transition: all 0.2s ease;
+}
+
+.invoice-table tbody tr:hover {
+  background-color: rgba(74, 74, 74, 0.03);
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.invoice-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.invoice-table tbody tr:nth-child(even) {
+  background-color: rgba(248, 249, 250, 0.5);
+}
+
+.invoice-table tbody tr:nth-child(even):hover {
+  background-color: rgba(74, 74, 74, 0.05);
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .section-container {
+    padding: 1rem;
+  }
+ 
+  .section-header h1 {
+    font-size: 2rem;
+  }
+ 
+  .placeholder-content {
+    padding: 2rem 1rem;
+  }
+ 
+  .placeholder-content h2 {
+    font-size: 1.5rem;
+  }
+ 
+  .section-links {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .invoice-table-wrapper {
+    margin: 1rem 0;
+  }
+  
+  .invoice-table th,
+  .invoice-table td {
+    padding: 0.5rem 0.4rem;
+    font-size: 0.8rem;
+  }
+
+
+.section-card {
+  width: 100%;
+  max-width: 1200px;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  background: white;
+  padding: 1rem;
+}
+
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.export-buttons button {
+  margin-left: 0.5rem;
+}
+
+.invoice-table-wrapper {
+  overflow-x: auto;
+  border-radius: 12px;
+}
+
+.invoice-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.invoice-table th {
+  background: linear-gradient(135deg, #374151, #4b5563);
+  color: white;
+  cursor: pointer;
+  padding: 0.8rem;
+  text-align: left;
+}
+
+.invoice-table td {
+  padding: 0.8rem;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.invoice-table tr:hover {
+  background: #f3f4f6;
+}
+
+.status-badge {
+  padding: 0.3rem 0.8rem;
+  border-radius: 15px;
+  font-weight: 600;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+}
+
+.status-badge.Paid {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.status-badge.Unpaid {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.status-badge.Overdue {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.section-links {
+  display: flex;
+  justify-content: flex-start;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.back-button-container {
+  display: flex;
+  justify-content: flex-start; // aligns button to left
+  margin-bottom: 1rem;
+}
+
+.back-btn {
+  background-color: #3f51b5;
+  color: #fff;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background 0.3s ease;
+
+  &:hover {
+    background-color: #303f9f;
+  }
+}
+
+
+/* Modal styles */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-content {
+  width: 80%;
+  background: white;
+  border-radius: 12px;
+  padding: 1rem;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+  position: relative;
+}
+
+.close-btn {
+  position: absolute;
+  top: 12px;
+  right: 18px;
+  font-size: 1.8rem;
+  cursor: pointer;
+}
+
+}

@@ -1,0 +1,47 @@
+.dashboard-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  background: linear-gradient(135deg, #f7971e 0%, #ffd200 100%);
+}
+
+.dashboard-tile {
+  width: 300px;
+  min-height: 200px;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 4px 24px 0 rgba(31, 38, 135, 0.15);
+  border-radius: 16px;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 1.5rem;
+}
+
+.dashboard-tile:hover {
+  transform: translateY(-8px) scale(1.03);
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.25);
+  background: #f3f3f3;
+}
+
+mat-card-title {
+  font-size: 1.3rem;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 0.5rem;
+}
+
+mat-card-content ul {
+  padding-left: 1.2rem;
+  margin: 0;
+}
+
+mat-card-content li {
+  font-size: 1rem;
+  color: #666;
+  margin-bottom: 0.3rem;
+} 

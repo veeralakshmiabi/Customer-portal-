@@ -1,0 +1,90 @@
+
+// Include theming for Angular Material with `mat.theme()`.
+// This Sass mixin will define CSS variables that are used for styling Angular Material
+// components according to the Material 3 design spec.
+// Learn more about theming and how to use it for your application's
+// custom components at https://material.angular.dev/guide/theming
+@use '@angular/material' as mat;
+
+// Define custom graphite color palette
+$graphite-palette: (
+  50: #f5f5f5,
+  100: #e8e8e8,
+  200: #d1d1d1,
+  300: #b4b4b4,
+  400: #8a8a8a,
+  500: #6c6c6c,
+  600: #5a5a5a,
+  700: #4a4a4a,
+  800: #3a3a3a,
+  900: #2a2a2a,
+  A100: #ffffff,
+  A200: #f0f0f0,
+  A400: #bdbdbd,
+  A700: #616161,
+  contrast: (
+    50: rgba(black, 0.87),
+    100: rgba(black, 0.87),
+    200: rgba(black, 0.87),
+    300: rgba(black, 0.87),
+    400: rgba(black, 0.87),
+    500: white,
+    600: white,
+    700: white,
+    800: white,
+    900: white,
+    A100: rgba(black, 0.87),
+    A200: rgba(black, 0.87),
+    A400: rgba(black, 0.87),
+    A700: white,
+  )
+);
+
+html {
+  @include mat.theme((
+    color: (
+      primary: $graphite-palette,
+      tertiary: $graphite-palette,
+    ),
+    typography: Roboto,
+    density: 0,
+  ));
+
+  // Default the application to a light color theme. This can be changed to
+  // `dark` to enable the dark color theme, or to `light dark` to defer to the
+  // user's system settings.
+  color-scheme: light;
+
+  // Set a default background, font and text colors for the application using
+  // Angular Material's system-level CSS variables. Learn more about these
+  // variables at https://material.angular.dev/guide/system-variables
+  background-color: var(--mat-sys-surface);
+  color: var(--mat-sys-on-surface);
+  font: var(--mat-sys-body-medium);
+}
+
+/* Global styles with graphite theme */
+html, body { 
+  height: 100%; 
+  background-color: #f8f9fa;
+}
+
+body { 
+  margin: 0; 
+  font-family: Roboto, "Helvetica Neue", sans-serif; 
+  color: #2a2a2a;
+}
+
+/* Professional graphite color variables */
+:root {
+  --primary-graphite: #4a4a4a;
+  --secondary-graphite: #6c6c6c;
+  --light-graphite: #8a8a8a;
+  --dark-graphite: #2a2a2a;
+  --accent-graphite: #5a5a5a;
+  --background-light: #f8f9fa;
+  --background-white: #ffffff;
+  --border-light: #e9ecef;
+  --text-primary: #2a2a2a;
+  --text-secondary: #6c757d;
+}

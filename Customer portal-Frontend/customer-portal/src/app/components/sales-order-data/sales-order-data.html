@@ -1,0 +1,99 @@
+<div class="section-container">
+  <!-- Back Button -->
+  <div class="top-actions">
+    <a mat-stroked-button color="primary" routerLink="/dashboard" class="back-btn">⬅ Back</a>
+  </div>
+  <div class="section-header">
+    <h1>📦 Sales Order Data</h1>
+    <p>Track and manage your sales orders</p>
+  </div>
+
+  <mat-card class="section-card">
+    <mat-card-content>
+      
+      <!-- Net Value Card -->
+      <div class="net-value-card">
+        <h3>Total Net Value</h3>
+        <p>{{ totalNetValue | number:'1.2-2' }}</p>
+      </div>
+
+      <!-- Filter Section -->
+      <div class="filter-bar">
+        <input
+          type="text"
+          placeholder="🔍 Filter by Order No"
+          [(ngModel)]="orderNoFilter"
+          (input)="applyFilters()"
+        />
+        <input
+          type="text"
+          placeholder="🔍 Filter by Material No"
+          [(ngModel)]="materialNoFilter"
+          (input)="applyFilters()"
+        />
+      </div>
+
+      <div class="placeholder-content">
+        <div class="placeholder-icon">📦</div>
+        <h2>Sales Order Dashboard</h2>
+
+        <ng-container *ngIf="loading">Loading sales order data...</ng-container>
+        <ng-container *ngIf="error">{{ error }}</ng-container>
+
+        <ng-container *ngIf="!loading && !error && filteredSalesOrders.length">
+          <div class="salesorder-table-wrapper">
+            <table class="salesorder-table">
+              <thead>
+                <tr>
+                  <th>Order No</th>
+                  <th>Customer</th>
+                  <th>Type</th>
+                  <th>Date</th>
+                  <th>Material No</th>
+                  <th>Description</th>
+                  <th>Qty</th>
+                  <th>Status</th>
+                  <th>Delivery Date</th>
+                  <th>Net Value</th>
+                  <th>Sales Org</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let item of filteredSalesOrders">
+                  <td>{{ item.VBELN }}</td>
+                  <td>{{ item.KUNNR }}</td>
+                  <td>{{ item.AUART }}</td>
+                  <td>{{ item.ERDAT }}</td>
+                  <td>{{ item.MATNR }}</td>
+                  <td>{{ item.ARKTX }}</td>
+                  <td>{{ item.KWMENG }}</td>
+                  <td>{{ item.LFSTK }}</td>
+                  <td>{{ item.LFDAT }}</td>
+                  <td>{{ item.NETWR }}</td>
+                  <td>{{ item.VKORG }}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </ng-container>
+
+        <ng-container *ngIf="!loading && !error && !filteredSalesOrders.length">
+          <p>No sales order data found.</p>
+        </ng-container>
+      </div>
+
+      <!-- Navigation Buttons -->
+      <div class="section-links">
+        <a mat-raised-button color="primary" routerLink="../inquiry" class="nav-btn">
+          📋 Go to Inquiry Data
+        </a>
+        <a mat-raised-button color="accent" routerLink="../delivery" class="nav-btn">
+          🚚 Go to List of Delivery
+        </a>
+        <a mat-raised-button color="warn" routerLink="/dashboard" class="nav-btn back-btn">
+          ⬅ Back to Dashboard
+        </a>
+      </div>
+    </mat-card-content>
+  </mat-card>
+</div>

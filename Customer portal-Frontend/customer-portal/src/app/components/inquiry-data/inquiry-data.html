@@ -1,0 +1,88 @@
+<div class="section-container">
+  <!-- Back Button -->
+  <div class="top-actions">
+    <a mat-stroked-button color="primary" routerLink="/dashboard" class="back-btn">⬅ Back</a>
+  </div>
+
+  <div class="section-header">
+    <h1>📋 Inquiry Data</h1>
+    <p>View and manage your product inquiries</p>
+  </div>
+  
+  <!-- Summary Card (updates with filter) -->
+  <mat-card class="summary-card" *ngIf="!loading && !error && filteredInquiries.length">
+    <mat-card-content>
+      <h3>Total Net Value (Filtered)</h3>
+      <p>{{ totalNetValue | number:'1.2-2' }} {{ currency }}</p>
+    </mat-card-content>
+  </mat-card>
+
+  <mat-card class="section-card">
+    <mat-card-content>
+      <div class="placeholder-content">
+        <div class="placeholder-icon">📊</div>
+        <h2>Inquiry Data Dashboard</h2>
+
+        <!-- Filter -->
+        <div class="filter-box" *ngIf="inquiries.length">
+          <mat-form-field appearance="outline" class="filter-input">
+            <mat-label>Filter by Inquiry No</mat-label>
+            <input
+              matInput
+              [(ngModel)]="filterInquiryNo"
+              (ngModelChange)="applyFilter($event)"
+              placeholder="Enter Inquiry Number" />
+          </mat-form-field>
+        </div>
+
+        <ng-container *ngIf="loading">Loading inquiry data...</ng-container>
+        <ng-container *ngIf="error">{{ error }}</ng-container>
+
+        <ng-container *ngIf="!loading && !error && filteredInquiries.length">
+          <div class="inquiry-table-wrapper">
+            <table class="inquiry-table">
+              <thead>
+                <tr>
+                  <th>Inquiry No</th>
+                  <th>Material No</th>
+                  <th>Date</th>
+                  <th>Qty</th>
+                  <th>Net Value</th>
+                  <th>Currency</th>
+                  <th>Customer</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let item of filteredInquiries">
+                  <td>{{ item.VBELN }}</td>
+                  <td>{{ item.MATNR }}</td>
+                  <td>{{ item.ERDAT }}</td>
+                  <td>{{ item.KWMENG }}</td>
+                  <td>{{ item.NETWR }}</td>
+                  <td>{{ item.WAERK }}</td>
+                  <td>{{ item.KUNNR }}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </ng-container>
+
+        <ng-container *ngIf="!loading && !error && !filteredInquiries.length">
+          <p>No inquiry data found.</p>
+        </ng-container>
+      </div>
+
+      <div class="section-links">
+        <a mat-raised-button color="primary" routerLink="../sales-order" class="nav-btn">
+          📦 Go to Sales Order Data
+        </a>
+        <a mat-raised-button color="accent" routerLink="../delivery" class="nav-btn">
+          🚚 Go to List of Delivery
+        </a>
+        <a mat-raised-button color="warn" routerLink="/dashboard" class="nav-btn">
+          🏠 Back to Dashboard
+        </a>
+      </div>
+    </mat-card-content>
+  </mat-card>
+</div>

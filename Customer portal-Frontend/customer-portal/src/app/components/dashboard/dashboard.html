@@ -1,0 +1,43 @@
+<div class="dashboard-container">
+  <div class="dashboard-header">
+    <h1>Welcome to Customer Portal</h1>
+    <p>Select an option below to get started</p>
+  </div>
+  
+  <div class="dashboard-grid">
+    <mat-card class="dashboard-tile" (click)="goTo('profile')">
+      <div class="tile-icon">👤</div>
+      <mat-card-title>Customer Profile View</mat-card-title>
+      <mat-card-content>
+        <p>View and manage your personal information and account details</p>
+      </mat-card-content>
+    </mat-card>
+    
+    <mat-card class="dashboard-tile">
+      <div class="tile-icon">📊</div>
+      <mat-card-title>Customer Dashboard</mat-card-title>
+      <mat-card-content>
+        <p>Access your business data and transactions</p>
+        <ul>
+          <li (click)="goTo('dashboard/inquiry')" style="cursor:pointer">Inquiry Data</li>
+          <li (click)="goTo('dashboard/sales-order')" style="cursor:pointer">Sales Order Data</li>
+          <li (click)="goTo('dashboard/delivery')" style="cursor:pointer">List of Delivery</li>
+        </ul>
+      </mat-card-content>
+    </mat-card>
+    
+      <mat-card class="dashboard-tile">
+      <div class="tile-icon">💰</div>
+      <mat-card-title>Financial Sheet</mat-card-title>
+      <mat-card-content>
+        <p>Manage your financial information and reports</p>
+        <ul>
+          <li (click)="goTo('financial/invoice-details')" style="cursor:pointer">Invoice Details</li>
+          <li (click)="goTo('financial/payments-aging')" style="cursor:pointer">Payments and Aging</li>
+          <li (click)="goTo('financial/credit-debit-memo')" style="cursor:pointer">Credit/Debit Memo</li>
+          <li (click)="goTo('financial/overall-sales')" style="cursor:pointer">Overall Sales Data</li>
+        </ul>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>

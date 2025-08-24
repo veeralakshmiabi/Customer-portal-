@@ -1,0 +1,65 @@
+<!-- src/app/components/customer-profile/customer-profile.html -->
+<div class="section-container">
+  <div class="section-header">
+    <h1>👤 Customer Profile</h1>
+    <p>View and manage your personal information and account details</p>
+  </div>
+
+  <!-- Summary cards -->
+  <div class="summary-cards">
+    <mat-card class="summary-card total">
+      <div class="summary-icon">📂</div>
+      <div class="summary-info">
+        <div class="summary-title">Total Accounts</div>
+        <div class="summary-value">1</div>
+      </div>
+    </mat-card>
+    <mat-card class="summary-card paid">
+      <div class="summary-icon">⏰</div>
+      <div class="summary-info">
+        <div class="summary-title">Last Login</div>
+        <div class="summary-value">Today</div>
+      </div>
+    </mat-card>
+  </div>
+
+  <!-- Profile card -->
+  <mat-card class="section-card">
+    <mat-card-content>
+      <div class="placeholder-content">
+        <div class="placeholder-icon">👤</div>
+        <h2>Profile Overview</h2>
+
+        <ng-container *ngIf="loading">Loading profile...</ng-container>
+        <ng-container *ngIf="error">{{ error }}</ng-container>
+
+        <div class="profile-data" *ngIf="!loading && !error && profile">
+          <div class="profile-field">
+            <span class="profile-field-label">ID</span>
+            <span class="profile-field-value">{{ profile.KUNNR }}</span>
+          </div>
+          <div class="profile-field">
+            <span class="profile-field-label">Name</span>
+            <span class="profile-field-value">{{ profile.NAME1 }}</span>
+          </div>
+          <div class="profile-field">
+            <span class="profile-field-label">City</span>
+            <span class="profile-field-value">{{ profile.ORT01 }}</span>
+          </div>
+          <div class="profile-field">
+            <span class="profile-field-label">Short Name</span>
+            <span class="profile-field-value">{{ profile.SORTL }}</span>
+          </div>
+          <div class="profile-field">
+            <span class="profile-field-label">Postal Code</span>
+            <span class="profile-field-value">{{ profile.PSTLZ }}</span>
+          </div>
+          <div class="profile-field">
+            <span class="profile-field-label">Company</span>
+            <span class="profile-field-value">{{ profile.MCOD1 }}</span>
+          </div>
+        </div>
+      </div>
+    </mat-card-content>
+  </mat-card>
+</div>

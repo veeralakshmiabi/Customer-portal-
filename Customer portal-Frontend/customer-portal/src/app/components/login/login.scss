@@ -1,0 +1,226 @@
+// --- Variables (Professional Graphite Theme) ---
+$primary-gradient-start: #4a4a4a;
+$primary-gradient-end: #737171;
+
+$card-background-color: #ffffff;
+$card-border-color: #e9ecef;
+$text-dark: #2a2a2a;
+$text-light: #ffffff;
+$text-subtle: #6c757d;
+$button-bg-color: #4a4a4a;
+$button-hover-color: #5a5a5a;
+$link-color: #6c6c6c;
+
+// --- Global Styles & Container ---
+.login-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #d7e1ec 0%, #f5f7fa 100%);
+  animation: backgroundShift 20s ease infinite alternate;
+  background-size: 200% 200%;
+  overflow: hidden;
+  position: relative;
+  font-family: 'Poppins', sans-serif; // Using a modern, clean font (you might need to import this from Google Fonts)
+}
+
+// Pseudo-element for abstract background shapes
+.login-container::before,
+.login-container::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.6;
+  filter: blur(80px);
+  z-index: 0;
+}
+
+.login-container::before {
+  width: 300px;
+  height: 300px;
+  background: #6a6a6a;
+  top: 10%;
+  left: 15%;
+  animation: blob1 15s ease-in-out infinite alternate;
+}
+
+.login-container::after {
+  width: 400px;
+  height: 400px;
+  background: #4a4a4a;
+  bottom: 10%;
+  right: 10%;
+  animation: blob2 18s ease-in-out infinite alternate;
+}
+
+// --- Keyframe Animations ---
+@keyframes backgroundShift {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 100% 50%; }
+}
+
+@keyframes blob1 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  30% { transform: translate(20px, -50px) scale(1.1); }
+  60% { transform: translate(-30px, 30px) scale(0.9); }
+}
+
+@keyframes blob2 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  40% { transform: translate(-40px, 20px) scale(1.05); }
+  75% { transform: translate(50px, -30px) scale(0.95); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-30px) scale(0.95); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+// --- Login Card ---
+.login-card {
+  width: 420px;
+  padding: 3.5rem 2.5rem;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  border-radius: 25px;
+  background: $card-background-color;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid $card-border-color;
+  animation: fadeIn 1s ease-out forwards;
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+}
+
+// --- Portal Title ---
+.portal-title {
+  text-align: center;
+  color: #444; // Slightly lighter dark text for title
+  margin-bottom: 2.5rem;
+  font-size: 1.6em;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+  // Consider importing a more stylish font if not already
+  // e.g., @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@700&display=swap');
+  // font-family: 'Montserrat', sans-serif;
+}
+
+// --- Form Fields - Key Changes Here! ---
+.full-width {
+  width: 100%;
+  margin-bottom: 1.8rem;
+}
+
+.mat-form-field {
+  // Overall styling for the Material form field container
+  font-family: 'Poppins', sans-serif; // Apply font to fields too
+  .mat-form-field-wrapper {
+    padding-bottom: 0.5em; // Adjust vertical padding within the wrapper
+  }
+
+  // Outline Appearance Specifics
+  &.mat-form-field-appearance-outline {
+    .mat-form-field-outline {
+      color: rgba($text-subtle, 0.3); // Softer, more transparent outline
+      transition: all 0.3s ease; // Smooth transition for outline
+    }
+    .mat-form-field-outline-thick {
+      color: $button-bg-color; // Color when focused
+      transition: all 0.3s ease;
+    }
+  }
+
+  // Label Styling
+  .mat-label {
+    color: $text-subtle; // Slightly darker gray for better contrast on lighter background
+    font-size: 1.15em;
+    font-weight: 500;
+    // Add a slight blur effect to labels when they are 'floating'
+    .mat-form-field-label-floating & {
+        text-shadow: 0 0 5px rgba(255, 255, 255, 0.3); // Subtle white glow
+    }
+  }
+
+  // Input Element (the actual text field) Styling
+  .mat-input-element {
+    color: $text-dark; // Darker text for input values
+    font-size: 1.15em;
+    padding: 0.5em 0;
+    caret-color: $button-bg-color; // Set cursor color to match theme
+  }
+
+  // Placeholder Styling
+  ::placeholder { // Standard placeholder
+    color: rgba($text-subtle, 0.6);
+    font-style: italic;
+  }
+  :-ms-input-placeholder { // IE 10-11 placeholder
+    color: rgba($text-subtle, 0.6);
+    font-style: italic;
+  }
+  ::-ms-input-placeholder { // Edge placeholder
+    color: rgba($text-subtle, 0.6);
+    font-style: italic;
+  }
+
+  // Add subtle icon for password if desired (requires Angular Material Icons)
+  // This is conceptual, you'd need to add the icon to your HTML <mat-icon matSuffix>
+  // .mat-form-field-suffix .mat-icon {
+  //   color: $text-subtle;
+  //   cursor: pointer;
+  //   &:hover {
+  //     color: $button-bg-color;
+  //   }
+  // }
+}
+
+
+// --- Login Button ---
+.login-btn {
+  width: 100%;
+  margin-top: 3rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  padding: 1.1rem 0;
+  font-size: 1.3em;
+  border-radius: 12px;
+  background: linear-gradient(45deg, $primary-gradient-start, $primary-gradient-end); // Button still uses original gradient for contrast
+  color: $text-light;
+  border: none;
+  box-shadow: 0 8px 25px rgba($primary-gradient-end, 0.4);
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+
+  &:hover {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 0 12px 35px rgba($primary-gradient-end, 0.6);
+    background: linear-gradient(45deg, $primary-gradient-end, $primary-gradient-start);
+  }
+
+  &:disabled {
+    background: #cccccc;
+    box-shadow: none;
+    transform: none;
+    cursor: not-allowed;
+    color: #666;
+  }
+}
+
+// --- Forgot Password Link ---
+.forgot-password {
+  text-align: center;
+  margin-top: 1.5rem;
+  font-size: 0.95em;
+  a {
+    color: $link-color;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s ease;
+    &:hover {
+      text-decoration: underline;
+      color: #5a5a5a;
+    }
+  }
+}

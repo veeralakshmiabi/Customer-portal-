@@ -1,0 +1,84 @@
+<div class="section-container">
+  <div class="section-header">
+    <button mat-raised-button color="accent" class="back-btn" (click)="goBack()">
+      ⬅ Back
+    </button>
+    <h1>🚚 List of Delivery</h1>
+    <p>Track your delivery status and shipping information</p>
+  </div>
+  
+  <mat-card class="section-card">
+    <mat-card-content>
+      <div class="placeholder-content">
+        <div class="placeholder-icon">🚚</div>
+        <h2>Delivery Tracking Dashboard</h2>
+
+        <!-- Filter Input -->
+        <div class="filter-box">
+          <input
+            type="text"
+            placeholder="🔎 Filter by Delivery Number"
+            [(ngModel)]="filterDeliveryNo"
+            (input)="applyFilter()"
+          />
+        </div>
+
+        <ng-container *ngIf="loading">Loading delivery data...</ng-container>
+        <ng-container *ngIf="error">{{ error }}</ng-container>
+
+        <ng-container *ngIf="!loading && !error && filteredDeliveries.length">
+          <div class="delivery-table-wrapper">
+            <table class="delivery-table">
+              <thead>
+                <tr>
+                  <th>Delivery No</th>
+                  <th>Customer</th>
+                  <th>Created By</th>
+                  <th>Created Date</th>
+                  <th (click)="sortByDate('LFDAT')" class="sortable">
+                    Delivery Date ⬍
+                  </th>
+                  <th>Goods Issue Date</th>
+                  <th>Shipping Point</th>
+                  <th>Type</th>
+                  <th>Sales Org</th>
+                  <th>UOM</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let item of filteredDeliveries">
+                  <td>{{ item.VBELN }}</td>
+                  <td>{{ item.KUNNR }}</td>
+                  <td>{{ item.ERNAM }}</td>
+                  <td>{{ item.ERDAT }}</td>
+                  <td>{{ item.LFDAT }}</td>
+                  <td>{{ item.WADAT }}</td>
+                  <td>{{ item.VSTEL }}</td>
+                  <td>{{ item.LFART }}</td>
+                  <td>{{ item.VKORG }}</td>
+                  <td>{{ item.VRKME }}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </ng-container>
+
+        <ng-container *ngIf="!loading && !error && !filteredDeliveries.length">
+          <p>No delivery data found.</p>
+        </ng-container>
+      </div>
+      
+      <div class="section-links">
+        <a mat-raised-button color="primary" routerLink="../inquiry" class="nav-btn">
+          📋 Go to Inquiry Data
+        </a>
+        <a mat-raised-button color="accent" routerLink="../sales-order" class="nav-btn">
+          📦 Go to Sales Order Data
+        </a>
+        <a mat-raised-button color="warn" routerLink="/dashboard" class="nav-btn">
+          🏠 Back to Dashboard
+        </a>
+      </div>
+    </mat-card-content>
+  </mat-card>
+</div>

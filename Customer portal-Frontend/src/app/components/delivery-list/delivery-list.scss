@@ -1,0 +1,21 @@
+.section-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #c9ffbf 0%, #ffafbd 100%);
+}
+
+.section-card {
+  width: 400px;
+  padding: 2rem 1.5rem;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.12);
+}
+
+.section-links {
+  margin-top: 1.5rem;
+  display: flex;
+  gap: 1rem;
+} 
